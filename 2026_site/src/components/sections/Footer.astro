@@ -34,8 +34,8 @@ const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
         <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="underline decoration-line-strong underline-offset-2 hover:text-accent">How Google uses this data<span class="sr-only"> (opens in new tab)</span></a>.
         GitHub hosts it and may log IP addresses.
       </p>
-      <button type="button" role="switch" aria-checked="false" aria-describedby="analytics-note" data-analytics-switch hidden class="analytics-switch flex min-h-11 shrink-0 cursor-pointer items-center gap-2 tracking-wider hover:text-fg">
-        <span aria-hidden="true" class="motion-switch-track"><span class="motion-switch-knob"></span></span>
+      <button type="button" role="switch" aria-checked="false" aria-describedby="analytics-note" data-analytics-switch hidden class="analytics-switch hud-switch flex min-h-11 shrink-0 cursor-pointer items-center gap-2 tracking-wider hover:text-fg">
+        <span aria-hidden="true" class="hud-switch-track"><span class="hud-switch-knob"></span></span>
         Analytics <span aria-hidden="true" class="analytics-state"></span>
       </button>
     </div>
@@ -54,12 +54,6 @@ const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 
 <style>
   .analytics-switch[hidden] { display: none; }
-  .analytics-switch[aria-checked="true"] { color: var(--fg); }
-  /* Set in both states: html[data-motion="off"] restyles these shared parts. */
-  .analytics-switch .motion-switch-track { border-color: currentColor; }
-  .analytics-switch .motion-switch-knob { left: 2px; background: currentColor; }
-  .analytics-switch[aria-checked="true"] .motion-switch-track { border-color: var(--hazard); }
-  .analytics-switch[aria-checked="true"] .motion-switch-knob { left: 16px; background: var(--hazard); }
   .analytics-state::before { content: "off"; }
   .analytics-switch[aria-checked="true"] .analytics-state::before { content: "on"; }
 </style>

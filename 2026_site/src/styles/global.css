@@ -739,10 +739,12 @@ html[data-motion="off"] {
   & .crt-roll, & .ch-fx { display: none !important; }
 }
 
-/* Reduce-motion switch in the header: a small square track + knob (no radii,
-   matching the site). Knob slides right and turns hazard-yellow when on.
-   State is read from <html data-motion> so it's correct before hydration. */
-.motion-switch-track {
+/* HUD switch: a small square track + knob (no radii, matching the site). Put
+   .hud-switch on the role="switch" button; the knob slides right and turns
+   hazard-yellow when aria-checked="true".
+   Reduce motion (.motion-switch) also reads <html data-motion>, so it's correct
+   before hydration. */
+.hud-switch-track {
   position: relative;
   display: inline-block;
   flex: none;
@@ -750,7 +752,7 @@ html[data-motion="off"] {
   height: 16px;
   border: 1.5px solid currentColor;
 }
-.motion-switch-knob {
+.hud-switch-knob {
   position: absolute;
   top: 2px;
   left: 2px;
@@ -759,9 +761,11 @@ html[data-motion="off"] {
   background: currentColor;
   transition: left 0.2s, background-color 0.2s;
 }
-html[data-motion="off"] .motion-switch { color: var(--fg); }
-html[data-motion="off"] .motion-switch-track { border-color: var(--hazard); }
-html[data-motion="off"] .motion-switch-knob { left: 16px; background: var(--hazard); }
+:is(.hud-switch[aria-checked="true"], html[data-motion="off"] .motion-switch) {
+  color: var(--fg);
+  & .hud-switch-track { border-color: var(--hazard); }
+  & .hud-switch-knob { left: 16px; background: var(--hazard); }
+}
 
 /* ---------------------------------------------------------------------------
    UI ANIMATIONS (replace framer-motion). All plain CSS: content is visible in

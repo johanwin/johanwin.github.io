@@ -243,10 +243,10 @@ export default function HUDNavigation({ links, callsign, name, timezone, build }
             aria-checked={motionOff}
             title={motionOff ? 'Animations are off — click to turn them back on' : 'Stop animations on this site'}
             onClick={() => setMotion(!motionOff)}
-            className="motion-switch ml-2 hidden items-center gap-2 px-3 text-[0.65rem] tracking-wider text-muted hover:text-fg md:flex"
+            className="hud-switch motion-switch ml-2 hidden items-center gap-2 px-3 text-[0.65rem] tracking-wider text-muted hover:text-fg md:flex"
           >
-            <span aria-hidden="true" className="motion-switch-track">
-              <span className="motion-switch-knob" />
+            <span aria-hidden="true" className="hud-switch-track">
+              <span className="hud-switch-knob" />
             </span>
             <span className="sr-only lg:not-sr-only">Reduce motion</span>
           </button>
@@ -335,7 +335,7 @@ export default function HUDNavigation({ links, callsign, name, timezone, build }
                           aria-checked={motionOff}
                           aria-describedby="motion-switch-hint"
                           onClick={() => setMotion(!motionOff)}
-                          className="motion-switch flex w-full items-center gap-4 px-5 py-4 text-left hover:bg-surface-2"
+                          className="hud-switch motion-switch flex w-full items-center gap-4 px-5 py-4 text-left hover:bg-surface-2"
                         >
                           <span className="flex-1">
                             <span className="hud-label block text-fg">Reduce motion</span>
@@ -343,8 +343,8 @@ export default function HUDNavigation({ links, callsign, name, timezone, build }
                               {motionOff ? 'Animations are off' : 'Stop animations on this site'}
                             </span>
                           </span>
-                          <span aria-hidden="true" className="motion-switch-track">
-                            <span className="motion-switch-knob" />
+                          <span aria-hidden="true" className="hud-switch-track">
+                            <span className="hud-switch-knob" />
                           </span>
                         </button>
                       </div>
