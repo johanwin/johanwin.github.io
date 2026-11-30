@@ -4,6 +4,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
+import { projects } from './src/data/projects';
 
 /**
  * Served from the custom domain johnnguyen.net (public/CNAME) via GitHub Pages,
@@ -24,7 +25,22 @@ export default defineConfig({
     react(),
     // sitemap-index.xml + sitemap-0.xml (linked from public/robots.txt).
     // Redirect stubs and the 404 page are left out.
-    sitemap({ filter: (page) => !/\/404\/?$/.test(page) }),
+    // Project pages also list their captures (image sitemap entries).
+    sitemap({
+      filter: (page) => !/\/404\/?$/.test(page),
+      serialize(item) {
+        const slug = item.url.match(/\/projects\/([^/]+)\/?$/)?.[1];
+        const project = projects.find((p) => p.slug === slug);
+        if (project) {
+          const prefix = base.replace(/\/$/, '');
+          // Object.assign: the integration's item type omits `img`, but its writer supports it.
+          return Object.assign(item, {
+            img: project.images.map((im) => ({ url: new URL(prefix + im.src, item.url).href })),
+          });
+        }
+        return item;
+      },
+    }),
   ],
 
   // Tailwind v4 runs as a Vite plugin; design tokens live in src/styles/global.css (@theme).
