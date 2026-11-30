@@ -22,11 +22,23 @@ const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
         <a href="#top" class="-my-3 inline-flex min-h-11 items-center hover:text-accent">Return to top <span aria-hidden="true">&nbsp;▲</span></a>
       </p>
     </div>
-    <p class="mx-auto max-w-7xl border-t border-line px-4 pt-5 pb-10 text-xs leading-relaxed text-muted sm:px-8 md:border-t-0 md:pt-0 md:pb-8">
+    <p class="mx-auto max-w-7xl border-t border-line px-4 pt-5 pb-4 text-xs leading-relaxed text-muted sm:px-8 md:border-t-0 md:pt-0">
       Site content is licensed under
       <a href={LICENSE_URL} rel="license noopener" target="_blank" class="underline decoration-line-strong underline-offset-2 hover:text-accent">Creative Commons Attribution 4.0</a>:
       share and adapt it freely with credit to {site.name}. Client project screenshots, names and logos remain the property of their respective owners and are not covered by this license.
     </p>
+    <!-- Analytics disclaimer + switch. Logic lives in Analytics.astro; hidden without JS (no analytics then). -->
+    <div class="mx-auto flex max-w-7xl flex-col gap-x-6 px-4 pb-10 text-xs leading-relaxed text-muted sm:px-8 md:flex-row md:items-center md:pb-8">
+      <p id="analytics-note">
+        This site uses Google Analytics cookies to see which pages and buttons get used.
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="underline decoration-line-strong underline-offset-2 hover:text-accent">How Google uses this data<span class="sr-only"> (opens in new tab)</span></a>.
+        GitHub hosts it and may log IP addresses.
+      </p>
+      <button type="button" role="switch" aria-checked="false" aria-describedby="analytics-note" data-analytics-switch hidden class="analytics-switch flex min-h-11 shrink-0 cursor-pointer items-center gap-2 tracking-wider hover:text-fg">
+        <span aria-hidden="true" class="motion-switch-track"><span class="motion-switch-knob"></span></span>
+        Analytics <span aria-hidden="true" class="analytics-state"></span>
+      </button>
+    </div>
   </div>
   <!--
     Keeps the © year current even between builds: re-reads the year in the site's
@@ -39,3 +51,15 @@ const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
     }
   </script>
 </footer>
+
+<style>
+  .analytics-switch[hidden] { display: none; }
+  .analytics-switch[aria-checked="true"] { color: var(--fg); }
+  /* Set in both states: html[data-motion="off"] restyles these shared parts. */
+  .analytics-switch .motion-switch-track { border-color: currentColor; }
+  .analytics-switch .motion-switch-knob { left: 2px; background: currentColor; }
+  .analytics-switch[aria-checked="true"] .motion-switch-track { border-color: var(--hazard); }
+  .analytics-switch[aria-checked="true"] .motion-switch-knob { left: 16px; background: var(--hazard); }
+  .analytics-state::before { content: "off"; }
+  .analytics-switch[aria-checked="true"] .analytics-state::before { content: "on"; }
+</style>
