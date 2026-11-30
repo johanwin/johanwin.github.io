@@ -23,6 +23,10 @@
  *   render or hydration. Everything tracked before then (the first page_view,
  *   early clicks) waits in window.dataLayer and is sent once the script runs —
  *   the standard gtag queue, so nothing is lost.
+ * - The footer's Analytics switch (Footer.astro) turns it off or on. Default: on,
+ *   except for Global Privacy Control, European time zones (consent comes first
+ *   there) or an unknown time zone. While off, nothing is queued or requested
+ *   from Google; switching off also removes the _ga cookies.
  */
 const GA_ID = 'G-4H2DVN8V8K';
 // Production builds at the site root only: PR previews (served from /pr-preview/…)
@@ -30,20 +34,68 @@ const GA_ID = 'G-4H2DVN8V8K';
 const enabled = import.meta.env.PROD && import.meta.env.BASE_URL === '/';
 ---
 
+<!-- Analytics preference. Also runs in dev and PR previews, so the switch works there. -->
+<script is:inline>
+  (() => {
+    if (window.__consent) return;
+    const KEY = 'analytics';
+    // No lookup service: the browser's own time zone is a good-enough region hint.
+    const EUROPE = /^(Europe\/|Arctic\/Longyearbyen|Atlantic\/(Azores|Canary|Faroe|Faeroe|Madeira|Reykjavik)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|Indian\/(Reunion|Mayotte)|America\/(Martinique|Guadeloupe|Cayenne|Marigot))/;
+    const byDefault = () => {
+      let tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+      const unknown = !tz || tz === 'UTC' || tz.startsWith('Etc/');
+      return navigator.globalPrivacyControl === true || unknown || EUROPE.test(tz) ? 'denied' : 'granted';
+    };
+    let memory = null; // used when storage is blocked
+    const get = () => {
+      let saved = null;
+      try { saved = localStorage.getItem(KEY); } catch {}
+      if (saved !== 'granted' && saved !== 'denied') saved = memory;
+      return saved || byDefault();
+    };
+    const sync = () => {
+      const on = get() === 'granted';
+      document.querySelectorAll('[data-analytics-switch]').forEach((el) => {
+        el.hidden = false;
+        el.setAttribute('aria-checked', String(on));
+      });
+    };
+    const announce = () => {
+      sync();
+      document.dispatchEvent(new CustomEvent('consentchange', { detail: get() }));
+    };
+    const set = (choice) => {
+      memory = choice;
+      try { localStorage.setItem(KEY, choice); } catch {}
+      announce();
+    };
+    window.__consent = { get, set };
+    document.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('[data-analytics-switch]')) set(get() === 'granted' ? 'denied' : 'granted');
+    });
+    document.addEventListener('DOMContentLoaded', sync);
+    document.addEventListener('astro:after-swap', sync);
+    addEventListener('storage', (e) => { if (e.key === KEY) { memory = null; announce(); } });
+  })();
+</script>
+
 {
   enabled && (
     <>
       <script is:inline define:vars={{ GA_ID }}>
         window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag = function () { if (window.__consent.get() === 'granted') window.dataLayer.push(arguments); };
 
         if (!window.__gaInit) {
           window.__gaInit = true;
-          gtag('js', new Date());
-          gtag('config', GA_ID, { send_page_view: false });
+          let started = false;
+          let injected = false;
 
           // Deferred loader: after load + idle (or 4s at most).
           const loadGtag = () => {
+            if (injected || window.__consent.get() !== 'granted') return;
+            injected = true;
             const s = document.createElement('script');
             s.async = true;
             s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
@@ -51,16 +103,47 @@ const enabled = import.meta.env.PROD && import.meta.env.BASE_URL === '/';
           };
           const whenIdle = () =>
             'requestIdleCallback' in window ? requestIdleCallback(loadGtag, { timeout: 4000 }) : setTimeout(loadGtag, 1500);
-          if (document.readyState === 'complete') whenIdle();
-          else addEventListener('load', whenIdle, { once: true });
+          const start = () => {
+            window[`ga-disable-${GA_ID}`] = false;
+            if (!started) {
+              started = true;
+              gtag('js', new Date());
+              gtag('config', GA_ID, {
+                send_page_view: false,
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false,
+              });
+            }
+            if (document.readyState === 'complete') whenIdle();
+            else addEventListener('load', whenIdle, { once: true });
+          };
+          const stop = () => {
+            window[`ga-disable-${GA_ID}`] = true;
+            if (!injected) { window.dataLayer.length = 0; started = false; }
+            const parts = location.hostname.split('.');
+            const domains = ['', ...parts.map((_, i) => `; domain=.${parts.slice(i).join('.')}`)];
+            for (const c of document.cookie.split('; ')) {
+              const name = c.split('=')[0];
+              if (name !== '_ga' && !name.startsWith('_ga_')) continue;
+              for (const d of domains) document.cookie = `${name}=; max-age=0; path=/${d}`;
+            }
+          };
+          let current = window.__consent.get();
+          if (current === 'granted') start(); else stop();
+          document.addEventListener('consentchange', (e) => {
+            if (e.detail === current) return;
+            current = e.detail;
+            if (current === 'granted') { start(); pageView(); } else stop();
+          });
 
-          document.addEventListener('astro:page-load', () => {
+          const pageView = () => {
             gtag('event', 'page_view', {
               page_title: document.title,
               page_location: location.href,
               page_path: location.pathname + location.hash,
             });
-          });
+          };
+          document.addEventListener('astro:page-load', pageView);
 
           const clean = (s) => (s || '').replace(/\s+/g, ' ').trim().slice(0, 100);
           // Accessible text: drop aria-hidden decoration, keep sr-only text.
@@ -103,7 +186,7 @@ const enabled = import.meta.env.PROD && import.meta.env.BASE_URL === '/';
               const el = e.target instanceof Element
                 ? e.target.closest('[data-track], a[href], button, [role="button"]')
                 : null;
-              if (!el) return;
+              if (!el || el.closest('[data-analytics-switch]')) return;
 
               const href = el.getAttribute('href') || undefined;
               let linkType = 'button';
