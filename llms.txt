@@ -20,6 +20,10 @@ John Nguyen is open to select opportunities. This site is his portfolio; each pr
 - [ThyssenKrupp Elevator](https://johnnguyen.net/projects/thyssenkrupp-elevator/) (2008–2012): Website and HTML email work delivered at Hawkeye. Stack: HTML, CSS, JavaScript, HTML Email.
 - [Hawkeye Agency Site](https://johnnguyen.net/projects/hawkeye-agency/) (2008–2012): Development of the agency's new website. Stack: HTML, CSS, JavaScript.
 
+## Side project
+
+- [Nguyen in Rome](https://travel.johnnguyen.net): 200+ landmarks I've visited, on an interactive globe. Designed and built with Astro, Tailwind CSS and MapLibre, with an AI co-pilot.
+
 ## Experience
 
 - Senior Software Engineer, Allstate, Irving, TX (2018–Present)
