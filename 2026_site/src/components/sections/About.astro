@@ -3,7 +3,7 @@ import Band from '@/components/hud/Band.astro';
 import SectionHeader from '@/components/hud/SectionHeader.astro';
 import ProfileSlot from '@/components/hud/ProfileSlot.astro';
 import VideoBriefing from '@/components/hud/VideoBriefing.astro';
-import { site } from '@/data/site';
+import { site, travelLog } from '@/data/site';
 import AbbrText from '@/components/ui/AbbrText.astro';
 import { skillMatrix } from '@/data/skills';
 
@@ -93,15 +93,15 @@ const dossier = [
         <div class="space-y-4 border-l-2 border-accent pl-5 text-[0.95rem] leading-relaxed">
           <p aria-hidden="true" class="hud-label text-accent">// OPERATOR NOTES</p>
           <p>
-            I'm a frontend-leaning engineer who treats the interface as a system: tokens, primitives, data flow and
-            build tooling designed together so the product stays fast and consistent as it grows.
+            I treat the interface as a system: tokens, primitives, data flow and build tooling designed together, so
+            the product stays fast and consistent.
           </p>
           <p class="text-muted">
-            Lately: design systems, performance budgets, shipping more HTML with less JavaScript, and working with
-            generative and agentic AI.
+            Lately: design systems, performance, and generative and agentic AI.
           </p>
           <p class="text-muted">
-            Off the clock: gadgets, photography, art museums, solo travel and video games.
+            Off the clock: gadgets, photography, art museums, video games and solo travel, which I log at
+            <a href={travelLog.url} target="_blank" rel="noopener" data-track="about_travel_log" class="text-fg underline decoration-accent underline-offset-4 hover:text-accent">{travelLog.name}<span aria-hidden="true">&nbsp;↗</span><span class="sr-only"> (opens in new tab)</span></a>.
           </p>
         </div>
 

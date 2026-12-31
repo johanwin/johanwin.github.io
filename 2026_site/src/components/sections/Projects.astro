@@ -1,6 +1,7 @@
 ---
 import Band from '@/components/hud/Band.astro';
 import SectionHeader from '@/components/hud/SectionHeader.astro';
+import SideProject from '@/components/sections/SideProject.astro';
 import ProjectCard from '@/components/islands/ProjectCard';
 import { projects } from '@/data/projects';
 import { pad } from '@/lib/utils';
@@ -54,6 +55,8 @@ const total = projects.length;
     </div>
   )}
   <p data-more-status role="status" class="sr-only"></p>
+
+  <SideProject />
 
   <!-- No JS: show every project and drop the button. -->
   <noscript><style>#project-list > li[hidden] { display: block !important; } [data-more-ctrl] { display: none; }</style></noscript>

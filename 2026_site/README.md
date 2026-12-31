@@ -49,7 +49,7 @@ Everything personal is in `src/data/`:
 
 | File | What |
 |---|---|
-| `site.ts` | name, title, bio, email, domain, portrait photo, nav, social links |
+| `site.ts` | name, title, bio, email, domain, portrait photo, nav, social links, travel log (side project) |
 | `skills.ts` | capability matrix (level 1–5, years) |
 | `projects.ts` | project cards: era, status, telemetry tags, scope notes, single-image framing (`telemetry` / `schematic`) |
 | `experience.ts` | changelog-style timeline |
