@@ -22,6 +22,20 @@ export const site = {
     'Portfolio of John Nguyen — senior software engineer in Dallas–Fort Worth building reusable, accessible UI for Allstate, Capital One and more.',
 } as const;
 
+/** Travel log: linked from About, and shown as the side project under the project cards. */
+export const travelLog = {
+  name: 'Nguyen in Rome',
+  url: 'https://travel.johnnguyen.net',
+  summary: "200+ landmarks I've visited, on an interactive globe. Designed and built with Astro, Tailwind CSS and MapLibre, with an AI co-pilot.",
+  image: {
+    src: '/images/nguyen-in-rome.webp',
+    alt: 'Dark globe turned to Europe, with numbered orange markers for the places visited.',
+    width: 640,
+    height: 400,
+    credit: 'Map: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap', // required by the map's license
+  },
+} as const;
+
 export const nav = [
   // `tone` ties each link to its section band colour (see SECTION TONES in global.css).
   { code: '01', label: 'About', href: '/#about', tone: 'about' },

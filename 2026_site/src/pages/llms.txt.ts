@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, socials } from '@/data/site';
+import { site, socials, travelLog } from '@/data/site';
 import { projects } from '@/data/projects';
 import { experience } from '@/data/experience';
 import { skillMatrix } from '@/data/skills';
@@ -37,6 +37,10 @@ export const GET: APIRoute = ({ site: siteUrl }) => {
       const when = p.era ? ` (${p.era}${p.current ? ', current' : ''})` : '';
       return `- [${p.title}](${url(`/projects/${p.slug}/`)})${when}: ${p.summary} Stack: ${p.stack.join(', ')}.`;
     }),
+    '',
+    '## Side project',
+    '',
+    `- [${travelLog.name}](${travelLog.url}): ${travelLog.summary}`,
     '',
     '## Experience',
     '',

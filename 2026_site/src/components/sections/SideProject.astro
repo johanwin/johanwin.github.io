@@ -1,0 +1,33 @@
+---
+/**
+ * One slim row under the project cards for the travel log. Kept quieter than the
+ * cards on purpose: client work comes first. Its text lives in src/data/site.ts.
+ * The title link is stretched over the whole row, so "Visit site" is only a visual cue.
+ */
+import { travelLog } from '@/data/site';
+import { withBase } from '@/lib/utils';
+const { image } = travelLog;
+---
+
+<article aria-labelledby="side-project-title" class="group/cap relative mt-8 grid border border-line-strong bg-bg/60 transition-colors hover:border-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-accent sm:grid-cols-[14rem_1fr] lg:grid-cols-[16rem_1fr_auto]">
+  <img
+    src={withBase(image.src)}
+    alt={image.alt}
+    width={image.width}
+    height={image.height}
+    loading="lazy"
+    decoding="async"
+    class="aspect-[16/10] size-full border-b border-line-strong object-cover sm:aspect-auto sm:border-r sm:border-b-0"
+  />
+  <div class="p-5">
+    <p class="hud-label text-accent"><span aria-hidden="true">// </span>Side project</p>
+    <h3 id="side-project-title" class="mt-2 text-xl font-bold uppercase leading-tight [font-family:var(--font-display)] [font-stretch:110%]">
+      <a href={travelLog.url} target="_blank" rel="noopener" data-track="side_project_travel_log" class="after:absolute after:inset-0 after:z-10 after:content-[''] group-hover/cap:text-accent focus-visible:outline-none">{travelLog.name}<span class="sr-only"> (opens in new tab)</span></a>
+    </h3>
+    <p class="mt-2 max-w-prose text-sm leading-relaxed text-balance text-muted">{travelLog.summary}</p>
+    <p class="mt-2 text-xs text-muted">{image.credit}</p>
+  </div>
+  <span aria-hidden="true" class="wipe flex min-h-11 items-center justify-center gap-2 border-t border-line-strong px-6 py-3 hud-label sm:col-span-2 lg:col-span-1 lg:border-t-0 lg:border-l">
+    Visit site <span>↗</span>
+  </span>
+</article>
